@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Md. Niaj Morshed</title>
+<meta name="claude:search" content="Personal academic website of a PhD candidate in biotechnology. It has a profile header, a tab-style section menu, research interests with schematic illustrations, education and experience, publications, methods, conferences and contact details. Styled like a university faculty profile page; also known as a researcher homepage or academic CV site.">
+<style>
+/* Plan: cool-white academic profile page, teal accent, serif headings over sans body; profile header, sticky section tabs, alternating text/figure blocks. */
+:root{
+  --bg:#f4f7f7; --surface:#ffffff; --ink:#152429; --muted:#4f6469; --line:#d3dfe1;
+  --accent:#0a6a6e; --accent-ink:#ffffff; --accent-soft:#dff0f0; --mark:#b4561f;
+  --serif:"Times New Roman",Times,"Liberation Serif",serif; --sans:"Times New Roman",Times,"Liberation Serif",serif; --hlbg:#c4e6e5;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1a1d; --surface:#15262a; --ink:#e5eff0; --muted:#9bb2b7; --line:#28403f;
+    --accent:#62c7cb; --accent-ink:#06282a; --accent-soft:#183b3e; --mark:#e49a68; --hlbg:#25595c; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1a1d; --surface:#15262a; --ink:#e5eff0; --muted:#9bb2b7; --line:#28403f;
+  --accent:#62c7cb; --accent-ink:#06282a; --accent-soft:#183b3e; --mark:#e49a68; --hlbg:#25595c; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+mark.hl{background:none;color:inherit;font-weight:700;padding:0}
+button,input{font-family:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.25;text-wrap:balance;margin:0}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs></svg>
+<a class="skip" href="#research">Skip to content</a>
+<style>
+.skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:var(--accent-ink);padding:8px 12px;border-radius:4px;z-index:50}
+.skip:focus{left:8px}
+.banner{background:var(--accent);color:var(--accent-ink)}
+.banner .wrap{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+.banner strong{font-family:var(--serif);font-size:1.05rem;font-weight:600}
+.banner span{font-size:.86rem;opacity:.92}
+.crumbs{font-size:.85rem;color:var(--muted);padding:12px 0 0}
+.crumbs span[aria-current]{color:var(--ink)}
+</style>
+<header class="banner">
+  <div class="wrap">
+    <strong>Kyung Hee University</strong>
+    <span>Department of Convergent Biotechnology &amp; Advanced Materials Science · Global Campus, Yongin</span>
+  </div>
+</header>
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb">Home › Researchers › <span aria-current="page">Md. Niaj Morshed</span></nav>
+</div>
+
+<style>
+.profile{display:grid;grid-template-columns:1fr minmax(240px,320px);gap:28px;padding:22px 0 26px;align-items:start}
+.who{display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:start}
+.who img{width:150px;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:var(--surface);display:block}
+.interest{margin:14px 0 0;max-width:62ch;font-size:.98rem}
+.interest b{font-weight:600}
+@media (max-width:520px){.who{grid-template-columns:1fr}.who img{width:130px}}
+.profile h1{font-size:clamp(1.9rem,4.2vw,2.6rem)}
+.role{margin:6px 0 0;font-size:1.05rem}
+.role em{font-style:normal;color:var(--muted)}
+.contact-lines{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:4px;font-size:.96rem}
+.contact-lines b{display:inline-block;min-width:74px;color:var(--muted);font-weight:500}
+.glance{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.glance h2{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-family:var(--sans);font-weight:600;margin-bottom:10px}
+.glance dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.92rem}
+.glance dt{color:var(--muted)}
+.glance dd{margin:0}
+@media (max-width:760px){.profile{grid-template-columns:1fr}}
+</style>
+<section class="wrap profile" aria-labelledby="name">
+  <div class="who">
+    <img src="data:image/jpeg;base64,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" width="150" height="188" alt="Portrait of Md. Niaj Morshed">
+    <div>
+      <h1 id="name">Md. Niaj Morshed</h1>
+      <p class="role">PhD candidate <em>·</em> expected graduation February 2027</p>
+      <ul class="contact-lines">
+        <li><b>Email</b> <a href="mailto:niajmorshed96@khu.ac.kr">niajmorshed96@khu.ac.kr</a></li>
+        <li><b>Scholar</b> <a href="https://scholar.google.com/citations?user=9A3ajesAAAAJ&amp;hl=ko">Google Scholar profile</a></li>
+        <li><b>Advisor</b> Prof. Yeon-Ju Kim</li>
+      </ul>
+      <p class="interest"><b>Research interest:</b> <mark class="hl">cell-type-resolved mechanisms</mark> of obesity-associated metabolic disease and cancer, and <mark class="hl">plant-derived and microbiome-based therapeutic intervention</mark>.</p>
+    </div>
+  </div>
+  <aside class="glance" aria-label="At a glance">
+    <h2>At a glance</h2>
+    <dl>
+      <dt>Focus</dt><dd>Hepatic metabolic disease, single-cell transcriptomics</dd>
+      <dt>Models</dt><dd>Diet-induced obesity, HFD/STZ diabetes, HepG2, prostate and lung cells</dd>
+      <dt>Analysis</dt><dd>R / Seurat, network pharmacology, docking</dd>
+      <dt>Output</dt><dd>12 peer-reviewed articles</dd>
+    </dl>
+  </aside>
+</section>
+
+<style>
+.tabs{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);border-top:1px solid var(--line)}
+.tabs ul{display:flex;gap:2px;margin:0;padding:0;list-style:none;overflow-x:auto;scrollbar-width:thin}
+.tabs a{display:block;padding:13px 16px;text-decoration:none;color:var(--muted);font-weight:500;font-size:1rem;white-space:nowrap;border-bottom:3px solid transparent}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+</style>
+<nav class="tabs" aria-label="Page sections">
+  <div class="wrap">
+    <ul>
+      <li><a href="#research">Research Interests</a></li>
+      <li><a href="#doctoral">Doctoral Research</a></li>
+      <li><a href="#ongoing">Ongoing Work</a></li>
+      <li><a href="#education">Education &amp; Experience</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#methods">Methods</a></li>
+      <li><a href="#service">Conferences &amp; Service</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<style>
+.callout{margin:22px 0 0;display:flex;gap:16px;align-items:flex-start;justify-content:space-between;background:var(--accent-soft);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:6px;padding:14px 16px}
+.callout p{margin:0}
+.callout button{flex:none;background:none;border:0;color:var(--ink);font-size:1.4rem;line-height:1;cursor:pointer;padding:2px 8px;border-radius:4px}
+.callout button:hover{background:var(--line)}
+</style>
+<div class="wrap">
+  <div class="callout" id="callout" role="note">
+    <p><mark class="hl">Open to postdoctoral positions.</mark> I complete my PhD in February 2027 and am available from March 2027. I would welcome contact from laboratories working on liver disease, metabolism, inflammation or single-cell biology.</p>
+    <button type="button" id="callout-x" aria-label="Dismiss notice">×</button>
+  </div>
+</div>
+
+<style>
+section.block{padding:44px 0 8px;scroll-margin-top:52px}
+section.block>.wrap>h2{font-size:1.65rem;padding-bottom:10px;border-bottom:2px solid var(--accent);display:inline-block;margin-bottom:22px}
+.lede{max-width:70ch;font-size:1.06rem;margin:0 0 26px}
+.topic{display:grid;grid-template-columns:1.15fr 1fr;gap:30px;align-items:center;padding:26px 0;border-top:1px solid var(--line)}
+.topic:nth-of-type(even) .text{order:2}
+.topic h3{font-size:1.28rem;margin-bottom:8px}
+.topic p{margin:0 0 10px;max-width:62ch}
+.topic .text p:last-child{margin-bottom:0}
+figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:.8rem;color:var(--muted);padding:6px 4px 2px}
+@media (max-width:760px){.topic{grid-template-columns:1fr}.topic:nth-of-type(even) .text{order:0}}
+svg text{font-family:var(--sans);font-size:12.5px;fill:var(--ink)}
+svg .t-m{fill:var(--muted)}
+svg .box{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+svg .box2{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+svg .arrow{stroke:var(--accent);stroke-width:2;fill:none}
+svg .inhib{stroke:var(--mark);stroke-width:2;fill:none}
+svg .edge{stroke:var(--line);stroke-width:1.5}
+.projects{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:10px;max-width:70ch}
+.projects li{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px}
+.projects li span{display:block;font-size:.84rem;color:var(--muted)}
+</style>
+<section class="block" id="research" aria-labelledby="h-research">
+  <div class="wrap">
+    <h2 id="h-research">Research Interests</h2>
+    <p class="lede">My research asks how obesity and diabetes remodel the liver at cell-type resolution, and how plant-derived extracts and heat-inactivated bacterial preparations reverse that remodeling. Animal and cell models are combined with <mark class="hl">single-cell transcriptomics</mark> and <mark class="hl">computational pharmacology</mark>, so that every mechanism inferred from the data is tested experimentally.</p>
+
+    <article class="topic">
+      <div class="text">
+        <h3>Obesity-associated hepatic metabolic dysfunction</h3>
+        <p>My dissertation examines two interventions in the fatty and diabetic liver: an extract of Kakadu plum (<em>Terminalia ferdinandiana</em>) and heat-inactivated <em>Bacillus velezensis</em> GV1 paraprobiotics. Efficacy is tested in <mark class="hl">high-fat-diet models of obesity and hepatic steatosis</mark>, <mark class="hl">high-fat-diet/streptozotocin models of type 2 diabetes</mark> and <mark class="hl">insulin-resistant HepG2 cells</mark>, and LC-MS/MS profiling relates the composition of each preparation to the hepatic response.</p>
+        <p>In diabetic mice, the GV1 paraprobiotic <mark class="hl">restored hepatic IRS2/PI3K/AKT and IGF1–Cyclin D1/PGC-1α signaling</mark>.</p>
+      </div>
+      <figure>
+        <svg viewBox="0 0 420 210" role="img" aria-label="Schematic: an intervention acts on the liver and restores insulin signaling">
+          <rect class="box" x="14" y="76" width="104" height="58" rx="8"/>
+          <text x="66" y="101" text-anchor="middle">Kakadu plum</text><text x="66" y="118" text-anchor="middle">extract / GV1</text>
+          <rect class="box2" x="160" y="76" width="104" height="58" rx="8"/>
+          <text x="212" y="101" text-anchor="middle">Fatty or diabetic</text><text x="212" y="118" text-anchor="middle">liver</text>
+          <path class="arrow" d="M118 105 H154" marker-end="url(#ah)"/>
+          <rect class="box2" x="296" y="18" width="120" height="44" rx="8"/><text x="356" y="44" text-anchor="middle">IRS2 → PI3K → AKT</text>
+          <rect class="box2" x="296" y="146" width="120" height="48" rx="8"/><text x="356" y="166" text-anchor="middle">IGF1 → Cyclin D1</text><text x="356" y="183" text-anchor="middle">and PGC-1α</text>
+          <path class="arrow" d="M264 92 L292 55" marker-end="url(#ah)"/><path class="arrow" d="M264 118 L292 160" marker-end="url(#ah)"/>
+          <text class="t-m" x="14" y="30">Diet-induced obesity, HFD/STZ diabetes</text>
+        </svg>
+        <figcaption>Schematic of the dissertation question.</figcaption>
+      </figure>
+    </article>
+
+    <article class="topic">
+      <div class="text">
+        <h3>A single-cell view of the fatty liver</h3>
+        <p>Tissue-level measurements average over hepatic cell types that respond differently to injury. I therefore analyze liver single-cell RNA-seq data in <mark class="hl">R with Seurat</mark>, covering quality control, sample integration, clustering, cell-type annotation and differential expression across hepatic cell populations, and I build each analysis around pathways that can be tested in vivo or in cells.</p>
+        <p>For the Kakadu plum extract, this approach resolved <mark class="hl">hepatic steatosis and fibrogenic, extracellular-matrix signaling by cell population</mark>. The manuscript is ready for submission.</p>
+      </div>
+      <figure>
+        <svg id="umap" viewBox="0 0 420 260" role="img" aria-label="Schematic cell clusters in a two-dimensional embedding"></svg>
+        <figcaption>Schematic of cell clusters, not data.</figcaption>
+      </figure>
+    </article>
+
+    <article class="topic">
+      <div class="text">
+        <h3>Plant-derived compounds and the gut microbiome</h3>
+        <p>Bioactive plant compounds and the metabolites of the gut microbiota both influence metabolic, skeletal and renal disease. My published work addresses <mark class="hl">ginsenoside compound K</mark> in obesity and bone loss, <mark class="hl">gut microbial metabolites</mark> in osteoporosis and obesity, <mark class="hl">short-chain fatty acid–producing metabolites</mark> in kidney cancer and inflammation, and <em>Panax ginseng</em> as a regulator of reactive oxygen species in chronic disease.</p>
+      </div>
+      <figure>
+        <svg viewBox="0 0 420 190" role="img" aria-label="Schematic: compound, gut microbiota, metabolites, host organs">
+          <rect class="box" x="12" y="66" width="80" height="58" rx="8"/><text x="52" y="92" text-anchor="middle">Plant</text><text x="52" y="108" text-anchor="middle">compound</text>
+          <rect class="box2" x="130" y="66" width="80" height="58" rx="8"/><text x="170" y="92" text-anchor="middle">Gut</text><text x="170" y="108" text-anchor="middle">microbiota</text>
+          <rect class="box2" x="248" y="66" width="80" height="58" rx="8"/><text x="288" y="92" text-anchor="middle">Microbial</text><text x="288" y="108" text-anchor="middle">metabolites</text>
+          <path class="arrow" d="M92 95 H124" marker-end="url(#ah)"/><path class="arrow" d="M210 95 H242" marker-end="url(#ah)"/>
+          <rect class="box" x="352" y="20" width="60" height="32" rx="8"/><text x="382" y="40" text-anchor="middle">Liver</text>
+          <rect class="box" x="352" y="79" width="60" height="32" rx="8"/><text x="382" y="99" text-anchor="middle">Bone</text>
+          <rect class="box" x="352" y="138" width="60" height="32" rx="8"/><text x="382" y="158" text-anchor="middle">Kidney</text>
+          <path class="arrow" d="M328 84 L349 42" marker-end="url(#ah)"/><path class="arrow" d="M328 95 H348" marker-end="url(#ah)"/><path class="arrow" d="M328 106 L349 150" marker-end="url(#ah)"/>
+        </svg>
+        <figcaption>Schematic of the compound–microbiome–host axis.</figcaption>
+      </figure>
+    </article>
+
+    <article class="topic">
+      <div class="text">
+        <h3>Computational pharmacology</h3>
+        <p>Before bench work, I use <mark class="hl">network pharmacology</mark>, <mark class="hl">molecular docking</mark>, <mark class="hl">molecular dynamics simulation</mark> and <mark class="hl">machine learning</mark> to prioritize bioactive compounds and their targets and to place them within disease pathways. These approaches have been applied to obesity, diabetes, osteoporosis and cancer, and they define the hypotheses that the cell and animal experiments then test.</p>
+      </div>
+      <figure>
+        <svg viewBox="0 0 420 220" role="img" aria-label="Schematic network linking a compound to targets and pathways">
+          <g class="edge"><line x1="210" y1="110" x2="90" y2="40"/><line x1="210" y1="110" x2="90" y2="110"/><line x1="210" y1="110" x2="90" y2="180"/><line x1="210" y1="110" x2="330" y2="50"/><line x1="210" y1="110" x2="330" y2="170"/><line x1="90" y1="40" x2="30" y2="75"/><line x1="90" y1="110" x2="30" y2="75"/><line x1="330" y1="50" x2="390" y2="110"/><line x1="330" y1="170" x2="390" y2="110"/><line x1="90" y1="180" x2="30" y2="150"/><line x1="90" y1="110" x2="30" y2="150"/></g>
+          <circle cx="210" cy="110" r="36" class="box"/><text x="210" y="114" text-anchor="middle">Compound</text>
+          <g class="box2"><circle cx="90" cy="40" r="15"/><circle cx="90" cy="110" r="15"/><circle cx="90" cy="180" r="15"/><circle cx="330" cy="50" r="15"/><circle cx="330" cy="170" r="15"/></g>
+          <g class="box"><circle cx="30" cy="75" r="11"/><circle cx="30" cy="150" r="11"/><circle cx="390" cy="110" r="11"/></g>
+          <text class="t-m" x="90" y="212" text-anchor="middle">targets</text><text class="t-m" x="385" y="138" text-anchor="middle">pathways</text>
+        </svg>
+        <figcaption>Schematic compound–target–pathway network.</figcaption>
+      </figure>
+    </article>
+
+    <article class="topic">
+      <div class="text">
+        <h3>Androgen signaling in prostate epithelial cells</h3>
+        <p>The polyherbal extract GMAS 01 <mark class="hl">suppresses the androgen receptor–5α-reductase axis</mark> in testosterone-stimulated prostate epithelial cells. The study integrates single-cell data analysis, molecular docking and cell experiments, and has been submitted to the <em>International Journal of Molecular Sciences</em>.</p>
+      </div>
+      <figure>
+        <svg viewBox="0 0 420 170" role="img" aria-label="Schematic: testosterone acts through 5α-reductase and the androgen receptor, and GMAS 01 suppresses both">
+          <rect class="box2" x="6" y="88" width="100" height="44" rx="8"/><text x="56" y="114" text-anchor="middle">Testosterone</text>
+          <rect class="box2" x="150" y="88" width="110" height="44" rx="8"/><text x="205" y="114" text-anchor="middle">5α-reductase</text>
+          <rect class="box2" x="296" y="88" width="118" height="44" rx="8"/><text x="355" y="114" text-anchor="middle">Androgen receptor</text>
+          <path class="arrow" d="M106 110 H146" marker-end="url(#ah)"/><path class="arrow" d="M260 110 H292" marker-end="url(#ah)"/>
+          <rect class="box" x="145" y="12" width="120" height="34" rx="8"/><text x="205" y="34" text-anchor="middle">GMAS 01</text>
+          <path class="inhib" d="M205 46 V82"/><path class="inhib" d="M190 82 h30"/>
+          <path class="inhib" d="M265 29 H355 V82"/><path class="inhib" d="M341 82 h28"/>
+        </svg>
+        <figcaption>Schematic; orange bars mark suppression.</figcaption>
+      </figure>
+    </article>
+
+    
+  </div>
+</section>
+
+
+<style>
+.parts{display:grid;gap:16px;margin:0 0 10px}
+.parts article{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:8px;padding:16px 20px}
+.parts .pt{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.parts h3{font-size:1.2rem;margin:2px 0 6px}
+.parts p{margin:0;max-width:92ch}
+</style>
+<section class="block" id="doctoral" aria-labelledby="h-doc">
+  <div class="wrap">
+    <h2 id="h-doc">Doctoral Research</h2>
+    <p class="lede" style="margin-bottom:16px">Dissertation: <em>Terminalia ferdinandiana</em> and <em>Bacillus velezensis</em> GV1-paraprobiotics ameliorate obesity-induced hepatic metabolic dysfunction (Kyung Hee University, February 2027). The work follows the obesity–NAFLD–type 2 diabetes continuum through three connected studies.</p>
+    <div class="parts">
+      <article><div class="pt">Part I</div><h3><em>Terminalia ferdinandiana</em> (Kakadu plum) attenuates lipid accumulation in vitro and in NAFLD mice</h3><p>UHPLC-HRMS characterized the extract as rich in <mark class="hl">ellagic acid derivatives, galloyl phenolics, C-glycosylflavones and triterpenoid acids</mark>. In 3T3-L1 adipocytes and HepG2 hepatocytes it dose-dependently suppressed lipid accumulation, ROS and nitric oxide, lowered PPARγ, C/EBPα, SREBP-1c and FAS, and raised GLUT4, adiponectin and β-catenin. Single-cell RNA-seq of diet-induced NAFLD (GSE182365) defined <mark class="hl">four pathological axes: CYP2E1-mediated oxidative stress, FASN/SREBP-1c-driven lipogenesis, NEAT1-amplified sterile inflammation and SPARC-dependent extracellular-matrix remodeling</mark>. In high-fat-diet mice the extract attenuated all four axes through the <mark class="hl">PPARα/PPARγ axis and the AMPKα–adiponectin–GLUT2 network</mark>, and the high dose exceeded resveratrol on several endpoints. Ellagic acid was the most active single constituent, although the whole extract was more effective.</p></article>
+      <article><div class="pt">Part II</div><h3><em>Bacillus velezensis</em> GV1 modulates hepatic transcriptomic alterations in obesity-associated type 2 diabetes</h3><p>Differential expression analysis of two human liver microarray datasets (GSE15653 and GSE64998) combined with WGCNA identified <mark class="hl">56 genes associated with obesity-associated type 2 diabetes</mark>. Single-cell RNA-seq of the mouse liver (GSE244475) showed that coordinated dysregulation of <em>Ccnd1</em>, <em>Irs2</em>, <em>Igf1</em> and <em>Ppargc1a</em> within the AMPK signaling network is <mark class="hl">concentrated in hepatic cholangiocytes</mark>. The heat-inactivated GV1 paraprobiotic improved glucose uptake, glycogen accumulation and insulin resistance in HepG2 cells and in HFD/STZ-induced diabetic mice, <mark class="hl">restoring IRS2/PI3K/AKT/GSK-3β signaling and suppressing the gluconeogenic enzymes PEPCK and G6Pase</mark>. GV1 reduced hepatic Cyclin D1, raised PGC-1α, restored APOA1 and suppressed C1QA and CYP2E1 at transcript and protein levels, which links the intervention to the target-discovery findings.</p></article>
+      <article><div class="pt">Part III</div><h3>Combined effects of heat-killed <em>Bacillus velezensis</em> GV1 and Kakadu plum on hepatic insulin resistance in HepG2 cells</h3><p>In <mark class="hl">high-glucose, high-insulin (HGHI)-induced insulin-resistant HepG2 cells</mark>, the 1:1 combination of Kakadu plum extract and GV1 <mark class="hl">reduced lipid accumulation and improved glucose uptake more than either agent alone</mark>, with a reduction in oxidative stress comparable to that of the single extracts. The combination restored the IRS2–PI3K–AKT–AMPK cascade and normalized the gluconeogenic (PEPCK, G6Pase) and metabolic (GLUT2, GSK-3β) genes disturbed by HGHI.</p></article>
+    </div>
+  </div>
+</section>
+
+<style>
+.ongoing{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px;margin:0 0 10px}
+.ongoing article{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.ongoing h3{font-size:1.15rem;margin-bottom:6px}
+.ongoing p{margin:8px 0 0;font-size:1rem}
+</style>
+<section class="block" id="ongoing" aria-labelledby="h-ong">
+  <div class="wrap">
+    <h2 id="h-ong">Ongoing Work</h2>
+    <div class="ongoing">
+      <article><h3>Single-cell atlas of the human prostate</h3><span class="pill">In progress</span><p>Six human prostate samples were integrated in R with Seurat after doublet removal (<mark class="hl">scDblFinder</mark>) and <mark class="hl">Harmony</mark> batch correction. The 55,168 high-quality cells resolve into <mark class="hl">15 cell types</mark>, including 8 epithelial, 7 stromal and 10 myeloid states. Ligand–receptor analysis points to <mark class="hl">monocyte- and macrophage-derived IL1B–IL1R1, TNF–TNFRSF1A and EREG–EGFR signaling</mark> toward the epithelium. The analysis is being combined with the GMAS 01 experiments in BPH-1 cells.</p></article>
+      <article><h3>Cholangiocyte chaperone deficit in the diabetic liver</h3><span class="pill">In progress</span><p>Re-analysis of GSE244475 with a defined cell-selection rule (<mark class="hl">16,861 liver cells, 13 cell types</mark>) points to <mark class="hl">a deficit of HSF1-dependent chaperones against a p53, Cyclin D1 and Lcn2 response in cholangiocytes</mark>. Seven genes carry this signal: <em>Hspa1b</em>, <em>Dnajb1</em>, <em>Hsph1</em>, <em>Cdkn1a</em>, <em>Phlda3</em>, <em>Ccnd1</em> and <em>Lcn2</em>. They are being confirmed by Western blot and qPCR in <mark class="hl">HGHI-induced insulin-resistant HepG2 cells</mark> treated with the Kakadu plum extract and GV1 combination.</p>
+      </article>
+            <article><h3>Skin protection against collagen degradation</h3><span class="pill">Wet-lab work completed</span><p>Extracts of <em>Lagerstroemia indica</em> and <em>Sorbus commixta</em> were compared for protection of human skin cells against collagen degradation, and <mark class="hl"><em>L. indica</em> was selected for in-depth study</mark>, including Western blot analysis.</p></article>
+          </div>
+  </div>
+</section>
+
+<style>
+.tl{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:14px}
+.tl li{display:grid;grid-template-columns:150px 1fr;gap:6px 20px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 18px}
+.tl .when{color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums}
+.tl h3{font-size:1.05rem;font-family:var(--sans);font-weight:600}
+.tl p{margin:2px 0 0;font-size:.95rem}
+.exp{max-width:78ch;padding-left:20px;margin:0}
+.exp li{margin-bottom:8px}
+h3.sub{font-size:1.15rem;margin:8px 0 10px}
+@media (max-width:620px){.tl li{grid-template-columns:1fr}}
+</style>
+<section class="block" id="education" aria-labelledby="h-edu">
+  <div class="wrap">
+    <h2 id="h-edu">Education &amp; Experience</h2>
+    <ol class="tl">
+      <li><div class="when">Mar 2022 – Feb 2027 (expected)</div><div><h3>PhD, Convergent Biotechnology &amp; Advanced Materials Science</h3><p>Kyung Hee University, Global Campus, Yongin, Republic of Korea. CGPA 4.08/4.30. Advisor: Prof. Yeon-Ju Kim.</p></div></li>
+      <li><div class="when">2016 – 2020</div><div><h3>Bachelor of Pharmacy</h3><p>Khwaja Yunus Ali University, Sirajganj, Bangladesh. GPA 3.59/4.00. Project: phytochemical screening of <em>Barleria lupulina</em> leaves and ADME/T analysis of its isolated compounds.</p></div></li>
+      <li><div class="when">2021</div><div><h3>In-plant training</h3><p>Drug International Ltd. One month in pharmaceutical formulation, production, and quality assurance and control of raw materials and finished dosage forms.</p></div></li>
+      <li><div class="when">During PhD</div><div><h3>President’s Scholarship</h3><p>Awarded by Kyung Hee University for the MS–PhD program.</p></div></li>
+    </ol>
+    <h3 class="sub">Research experience</h3>
+    <ul class="exp">
+      <li>More than four years of research in biotechnology, spanning <mark class="hl">metabolic disorders, cancer biology, neurodegeneration and plant-derived therapeutics</mark>.</li>
+      <li>Investigated the pharmacology and molecular mechanisms of medicinal-plant-derived bioactive compounds in obesity, osteoporosis, cancer and metabolic disease.</li>
+      <li>Established and evaluated <mark class="hl">in vivo models</mark> of high-fat-diet-induced obesity and fatty liver disease and of high-fat-diet/streptozotocin-induced type 2 diabetes.</li>
+      <li>Developed and tested heat-inactivated <em>Bacillus velezensis</em> GV1 paraprobiotics and plant extracts in cell models of hepatic steatosis and insulin resistance.</li>
+      <li>Performed <mark class="hl">bulk RNA-seq</mark> analysis, including differential expression, pathway enrichment and biomarker discovery.</li>
+      <li>Analyzed <mark class="hl">single-cell RNA-seq</mark> datasets in R/Seurat, from quality control and sample integration through clustering and cell-type annotation to differential expression across hepatic cell populations.</li>
+      <li>Integrated <mark class="hl">LC-MS/MS metabolite profiling</mark> with transcriptomic data to relate extract composition to hepatic molecular responses.</li>
+      <li>Applied machine learning, network pharmacology, molecular docking and molecular dynamics simulation to therapeutic target identification and bioactive compound screening.</li>
+      <li>Currently analyzing single-cell RNA-seq data of nonalcoholic fatty liver disease and its molecular pathways, followed by in vivo validation.</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.pubs{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:12px}
+.pubs li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 16px;max-width:88ch}
+.pubs .ti{font-weight:500}
+.pubs .meta{color:var(--muted);font-size:.92rem}
+.pubs .meta b{color:var(--ink);font-weight:600}
+.pill{display:inline-block;font-size:.8rem;font-weight:600;letter-spacing:.03em;padding:1px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent);margin-right:6px;vertical-align:1px}
+.note{font-size:.88rem;color:var(--muted);max-width:88ch}
+</style>
+<section class="block" id="publications" aria-labelledby="h-pub">
+  <div class="wrap">
+    <h2 id="h-pub">Publications</h2>
+    <p class="lede" style="margin-bottom:16px">Twelve peer-reviewed articles are listed below. The complete record, including preprints, is on <a href="https://scholar.google.com/citations?user=9A3ajesAAAAJ&amp;hl=ko">Google Scholar</a>. † equal contribution.</p>
+    <h3 class="sub">Peer-reviewed articles</h3>
+    <ol class="pubs" reversed>
+      <li><div class="ti">Protective effects of <em>Eleutherococcus sessiliflorus</em>, <em>Phragmites australis</em> and <em>Pinus densiflora</em> extracts against hydrogen peroxide–induced oxidative stress in SH-SY5Y cells</div><div class="meta">Awais M, <b>Morshed MN</b>, … Li L. <em>Natural Product Research</em> 2026, 1–19 (online). <a href="https://doi.org/10.1080/14786419.2026.2674725">doi:10.1080/14786419.2026.2674725</a></div></li>
+      <li><div class="ti">Experimental validation of antiobesogenic and osteoprotective efficacy of ginsenoside CK via targeting lipid and atherosclerosis pathways</div><div class="meta"><b>Morshed MN</b>, … Kang SC. <em>Life</em> 2025, 15(1), 41. <a href="https://doi.org/10.3390/life15010041">doi:10.3390/life15010041</a></div></li>
+      <li><div class="ti">Bioconversion, pharmacokinetics, and therapeutic mechanisms of ginsenoside compound K and its analogues for treating metabolic diseases</div><div class="meta"><b>Morshed MN</b>, … Yang DC. <em>Current Issues in Molecular Biology</em> 2024, 46(3), 2320–2342. <a href="https://doi.org/10.3390/cimb46030148">doi:10.3390/cimb46030148</a></div></li>
+      <li><div class="ti">Exploring the therapeutic potential of <em>Terminalia ferdinandiana</em> (Kakadu plum) in targeting obesity-induced type 2 diabetes and chronic inflammation: an in silico and experimental study</div><div class="meta"><b>Morshed MN</b>, … Jung SK. <em>South African Journal of Botany</em> 2024, 171, 32–44. <a href="https://doi.org/10.1016/j.sajb.2024.05.056">doi:10.1016/j.sajb.2024.05.056</a></div></li>
+      <li><div class="ti">Potential of gut microbial metabolites in treating osteoporosis and obesity: a network pharmacology and bioinformatics approach</div><div class="meta"><b>Morshed MN</b>, … Yang DC. <em>Medical Science Monitor</em> 2024, 30. <a href="https://doi.org/10.12659/MSM.942899">doi:10.12659/MSM.942899</a></div></li>
+      <li><div class="ti">Multiomics analysis of the PHLDA gene family in different cancers and their clinical prognostic value</div><div class="meta">Iqbal S, … <b>Morshed MN</b>, … Yang DU. <em>Current Issues in Molecular Biology</em> 2024, 46(6), 5488–5510. <a href="https://doi.org/10.3390/cimb46060328">doi:10.3390/cimb46060328</a></div></li>
+      <li><div class="ti">Butyrate’s (a short-chain fatty acid) microbial synthesis, absorption, and preventive roles against colorectal and lung cancer</div><div class="meta">Karim MR, … <b>Morshed MN</b>, … Yang DU. <em>Archives of Microbiology</em> 2024, 206(4), 137. <a href="https://doi.org/10.1007/s00203-024-03834-7">doi:10.1007/s00203-024-03834-7</a></div></li>
+      <li><div class="ti">Korean black goat extract exerts estrogen-like osteoprotective effects by stimulating osteoblast differentiation in MC3T3-E1 cells and suppressing osteoclastogenesis in RAW 264.7 cells</div><div class="meta">Akter R, … <b>Morshed MN</b>, … Yang DU. <em>International Journal of Molecular Sciences</em> 2024, 25(13), 7247. <a href="https://doi.org/10.3390/ijms25137247">doi:10.3390/ijms25137247</a></div></li>
+      <li><div class="ti">Roasting extract of <em>Handroanthus impetiginosus</em> enhances its anticancer activity in A549 lung cancer cells and improves its antioxidant and anti-inflammatory effects in normal cells</div><div class="meta">Nahar J†, <b>Morshed MN†</b>, … Jung SK. <em>Applied Sciences</em> 2023, 13(24), 13171. <a href="https://doi.org/10.3390/app132413171">doi:10.3390/app132413171</a>. Correction: <em>Applied Sciences</em> 2025, 16(1), 390, <a href="https://doi.org/10.3390/app16010390">doi:10.3390/app16010390</a></div></li>
+      <li><div class="ti">Protective effects of <em>Aquilaria agallocha</em> and <em>Aquilaria malaccensis</em> edible plant extracts against lung cancer, inflammation, and oxidative stress: in silico and in vitro study</div><div class="meta">Nahar J, … <b>Morshed MN</b>, … Jung SK. <em>Applied Sciences</em> 2023, 13(10), 6321. <a href="https://doi.org/10.3390/app13106321">doi:10.3390/app13106321</a></div></li>
+      <li><div class="ti">A network pharmacology and molecular-docking-based approach to identify the probable targets of short-chain fatty-acid-producing microbial metabolites against kidney cancer and inflammation</div><div class="meta">Karim MR, <b>Morshed MN</b>, … Yang DC. <em>Biomolecules</em> 2023, 13(11), 1678. <a href="https://doi.org/10.3390/biom13111678">doi:10.3390/biom13111678</a></div></li>
+      <li><div class="ti">Antioxidant activity of <em>Panax ginseng</em> to regulate ROS in various chronic diseases</div><div class="meta"><b>Morshed MN</b>, … Jung SK. <em>Applied Sciences</em> 2023, 13(5), 2893. <a href="https://doi.org/10.3390/app13052893">doi:10.3390/app13052893</a></div></li>
+    </ol>
+    <h3 class="sub" style="margin-top:26px">Manuscripts and preprints</h3>
+    <ol class="pubs">
+      <li><div class="ti">The anti-cancer effect of ginsenoside compound K (CK) against kidney and colon cancers by suppressing the PHLDA gene family: an in silico and in vitro validation study</div><div class="meta"><span class="pill">Preprint</span>Iqbal S, … <b>Morshed MN</b>, … Karim MR. <em>Preprints.org</em> 2025. <a href="https://doi.org/10.20944/preprints202503.1254.v1">doi:10.20944/preprints202503.1254.v1</a></div></li>
+      <li><div class="ti">Polyherbal extract GMAS 01 suppresses the androgen receptor–5α-reductase axis in testosterone-stimulated prostate epithelial cells</div><div class="meta"><span class="pill">Submitted</span><em>International Journal of Molecular Sciences</em></div></li>
+      <li><div class="ti">Kakadu plum extract attenuates hepatic steatosis and fibrogenic signaling: insights from single-cell transcriptomics and experimental models</div><div class="meta"><span class="pill">Ready for submission</span></div></li>
+      <li><div class="ti"><em>Bacillus velezensis</em> GV1 paraprobiotic restores hepatic IRS2/PI3K/AKT and IGF1–Cyclin D1/PGC-1α signaling in diabetic mice: an integrated transcriptomic and single-cell analysis</div><div class="meta"><span class="pill">Ready for submission</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-bottom:8px}
+.groups section{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 18px}
+.groups h3{font-family:var(--sans);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;font-weight:600}
+.groups p{margin:0;font-size:.95rem}
+</style>
+<section class="block" id="methods" aria-labelledby="h-met">
+  <div class="wrap">
+    <h2 id="h-met">Methods</h2>
+    <div class="groups">
+      <section><h3>Molecular and cell biology</h3><p>Mammalian cell culture, qRT-PCR, Western blot, HPLC and spectrophotometric analysis.</p></section>
+      <section><h3>In vivo</h3><p>Laboratory animal handling; diet-induced obesity and fatty liver models; high-fat-diet/streptozotocin type 2 diabetes models.</p></section>
+      <section><h3>Transcriptomics</h3><p>Bulk RNA-seq; single-cell RNA-seq in R/Seurat with doublet removal, Harmony integration, Louvain clustering, pseudobulk differential expression, gene set enrichment and ligand–receptor analysis; multi-omics integration; gut microbiota analysis.</p></section>
+      <section><h3>Metabolomics and genomics</h3><p>LC-MS/MS metabolite profiling and annotation; bacterial genome analysis of biosynthetic gene clusters with antiSMASH.</p></section>
+      <section><h3>Computational pharmacology</h3><p>Network pharmacology, target identification, molecular docking, molecular dynamics, machine learning.</p></section>
+      <section><h3>Statistics and graphics</h3><p>SPSS, GraphPad Prism and R for statistics and scientific figures.</p></section>
+      <section><h3>Software</h3><p>R/RStudio, EndNote, ChemDraw, Chem3D, ImageJ, BIOVIA Discovery Studio, PyRx, Chimera, PyMOL, Cytoscape, Maestro, Desmond.</p></section>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="service" aria-labelledby="h-srv">
+  <div class="wrap">
+    <h2 id="h-srv">Conferences &amp; Service</h2>
+    <h3 class="sub">Conferences</h3>
+    <ol class="pubs">
+      <li><div class="ti">AI-driven identification of molecular signatures in obesity-associated type 2 diabetes and therapeutic potential of <em>Bacillus velezensis</em> GV1 paraprobiotic</div><div class="meta">Morshed MN, Shikder MR, Dhandapani S, Samad A, Kim YJ. 2026 KSBB Fall Meeting and International Symposium, Republic of Korea (abstract S631). <span class="pill">Oral</span></div></li>
+      <li><div class="ti">Phytochemical and pharmacological evaluation: anthelmintic, cytotoxic and anti-inflammatory activity of leaves of <em>Polygonum persicaria</em></div><div class="meta">Morshed MN, … Mahmud I. PSE-NPS 2020. <span class="pill">Poster</span></div></li>
+    </ol>
+    <h3 class="sub" style="margin-top:22px">Peer review</h3>
+    <p style="max-width:78ch;margin:0">Reviewer for <em>Biochemical and Biophysical Research Communications</em>, <em>European Journal of Medicinal Chemistry Reports</em>, <em>Journal of Dermatologic Science and Cosmetic Technology</em>, <em>Scientific Reports</em> and <em>Naunyn-Schmiedeberg’s Archives of Pharmacology</em>.</p>
+    <h3 class="sub" style="margin-top:22px">Languages</h3>
+    <p style="margin:0">English (IELTS 6.5, 2021); basic Korean.</p>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px 22px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.contact p{margin:0 0 4px}
+.contact .label{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+@media (max-width:620px){.contact{grid-template-columns:1fr}}
+footer{margin-top:50px;border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:.88rem}
+</style>
+<section class="block" id="contact" aria-labelledby="h-con">
+  <div class="wrap">
+    <h2 id="h-con">Contact</h2>
+    <div class="contact">
+      <div>
+        <p class="label">Email</p>
+        <p><a href="mailto:niajmorshed96@khu.ac.kr">niajmorshed96@khu.ac.kr</a></p>
+        <p class="label" style="margin-top:14px">Profile</p>
+        <p><a href="https://scholar.google.com/citations?user=9A3ajesAAAAJ&amp;hl=ko">Google Scholar</a></p>
+      </div>
+      <div>
+        <p class="label">Affiliation</p>
+        <p>Department of Convergent Biotechnology &amp; Advanced Materials Science, College of Life Sciences, Kyung Hee University, Yongin-si 17104, Gyeonggi-do, Republic of Korea</p>
+      </div>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap">© 2026 Md. Niaj Morshed</div></footer>
+
+<script>
+(function(){
+  // dismissible notice
+  var c=document.getElementById('callout'),x=document.getElementById('callout-x');
+  if(x&&c)x.addEventListener('click',function(){c.style.display='none';});
+
+  // schematic cell clusters (seeded so the picture is stable)
+  var svg=document.getElementById('umap');
+  if(svg){
+    var s=7;function rnd(){s=(s*16807)%2147483647;return s/2147483647;}
+    function gauss(){return (rnd()+rnd()+rnd()+rnd()-2)/0.58;}
+    var cols=['#0a6a6e','#b4561f','#6c5ba8','#2f7d3a','#b0872a','#c04a6f'];
+    var cl=[[100,80,26],[210,60,22],[320,100,28],[120,190,24],[250,185,30],[350,200,18]];
+    var ns='http://www.w3.org/2000/svg',out='';
+    cl.forEach(function(k,i){
+      for(var j=0;j<70;j++){
+        var px=k[0]+gauss()*k[2]*0.55,py=k[1]+gauss()*k[2]*0.55;
+        out+='<circle cx="'+px.toFixed(1)+'" cy="'+py.toFixed(1)+'" r="2.6" fill="'+cols[i]+'" opacity=".82"/>';
+      }
+    });
+    out+='<text class="t-m" x="12" y="250">UMAP 1</text><text class="t-m" x="14" y="16" >UMAP 2</text>';
+    svg.innerHTML=out;
+  }
+
+  // highlight the tab for the section in view
+  var links=[].slice.call(document.querySelectorAll('.tabs a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function spy(){
+    var y=window.scrollY+80,cur=0;
+    secs.forEach(function(sec,i){if(sec&&sec.offsetTop<=y)cur=i;});
+    links.forEach(function(a,i){if(i===cur)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
+  }
+  window.addEventListener('scroll',spy,{passive:true});spy();
+})();
+</script>
+</body>
+</html>
