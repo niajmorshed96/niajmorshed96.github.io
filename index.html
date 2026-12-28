@@ -33,6 +33,11 @@ a{color:var(--accent);text-underline-offset:3px}
 a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:3px}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* even line lengths: justified text that fills each container */
+.lede,.topic p,.parts p,.ongoing p,.exp li,.interest,.tl p,.groups p,section.block p{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;text-align-last:left}
+.exp{max-width:none}
+html{-webkit-text-size-adjust:100%}
 </style>
 </head>
 <body>
@@ -63,7 +68,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 .profile{display:grid;grid-template-columns:1fr minmax(240px,320px);gap:28px;padding:22px 0 26px;align-items:start}
 .who{display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:start}
 .who img{width:150px;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:var(--surface);display:block}
-.interest{margin:14px 0 0;max-width:62ch;font-size:.98rem}
+.interest{margin:14px 0 0;font-size:.98rem}
 .interest b{font-weight:600}
 @media (max-width:520px){.who{grid-template-columns:1fr}.who img{width:130px}}
 .profile h1{font-size:clamp(1.9rem,4.2vw,2.6rem)}
@@ -95,9 +100,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
   <aside class="glance" aria-label="At a glance">
     <h2>At a glance</h2>
     <dl>
-      <dt>Focus</dt><dd>Hepatic metabolic disease, single-cell transcriptomics</dd>
+      <dt>Focus</dt><dd>Single-cell atlases of the diabetic liver and the human prostate</dd>
       <dt>Models</dt><dd>Diet-induced obesity, HFD/STZ diabetes, HepG2, prostate and lung cells</dd>
-      <dt>Analysis</dt><dd>R / Seurat, network pharmacology, docking</dd>
+      <dt>Analysis</dt><dd>R / Seurat, Harmony, pseudobulk DE, WGCNA, GSEA, ligand–receptor analysis, network pharmacology, docking and molecular dynamics, LC-MS/MS profiling, machine learning</dd>
       <dt>Output</dt><dd>12 peer-reviewed articles</dd>
     </dl>
   </aside>
@@ -114,8 +119,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
   <div class="wrap">
     <ul>
       <li><a href="#research">Research Interests</a></li>
-      <li><a href="#doctoral">Doctoral Research</a></li>
-      <li><a href="#ongoing">Ongoing Work</a></li>
+      <li><a href="#ongoing">Ongoing Research</a></li>
+      <li><a href="#doctoral">Doctoral Dissertation</a></li>
       <li><a href="#education">Education &amp; Experience</a></li>
       <li><a href="#publications">Publications</a></li>
       <li><a href="#methods">Methods</a></li>
@@ -141,11 +146,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 <style>
 section.block{padding:44px 0 8px;scroll-margin-top:52px}
 section.block>.wrap>h2{font-size:1.65rem;padding-bottom:10px;border-bottom:2px solid var(--accent);display:inline-block;margin-bottom:22px}
-.lede{max-width:70ch;font-size:1.06rem;margin:0 0 26px}
+.lede{font-size:1.06rem;margin:0 0 26px}
 .topic{display:grid;grid-template-columns:1.15fr 1fr;gap:30px;align-items:center;padding:26px 0;border-top:1px solid var(--line)}
 .topic:nth-of-type(even) .text{order:2}
 .topic h3{font-size:1.28rem;margin-bottom:8px}
-.topic p{margin:0 0 10px;max-width:62ch}
+.topic p{margin:0 0 10px;}
 .topic .text p:last-child{margin-bottom:0}
 figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px}
 figure svg{display:block;width:100%;height:auto}
@@ -158,36 +163,14 @@ svg .box2{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
 svg .arrow{stroke:var(--accent);stroke-width:2;fill:none}
 svg .inhib{stroke:var(--mark);stroke-width:2;fill:none}
 svg .edge{stroke:var(--line);stroke-width:1.5}
-.projects{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:10px;max-width:70ch}
+.projects{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:10px;}
 .projects li{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px}
 .projects li span{display:block;font-size:.84rem;color:var(--muted)}
 </style>
 <section class="block" id="research" aria-labelledby="h-research">
   <div class="wrap">
     <h2 id="h-research">Research Interests</h2>
-    <p class="lede">My research asks how obesity and diabetes remodel the liver at cell-type resolution, and how plant-derived extracts and heat-inactivated bacterial preparations reverse that remodeling. Animal and cell models are combined with <mark class="hl">single-cell transcriptomics</mark> and <mark class="hl">computational pharmacology</mark>, so that every mechanism inferred from the data is tested experimentally.</p>
-
-    <article class="topic">
-      <div class="text">
-        <h3>Obesity-associated hepatic metabolic dysfunction</h3>
-        <p>My dissertation examines two interventions in the fatty and diabetic liver: an extract of Kakadu plum (<em>Terminalia ferdinandiana</em>) and heat-inactivated <em>Bacillus velezensis</em> GV1 paraprobiotics. Efficacy is tested in <mark class="hl">high-fat-diet models of obesity and hepatic steatosis</mark>, <mark class="hl">high-fat-diet/streptozotocin models of type 2 diabetes</mark> and <mark class="hl">insulin-resistant HepG2 cells</mark>, and LC-MS/MS profiling relates the composition of each preparation to the hepatic response.</p>
-        <p>In diabetic mice, the GV1 paraprobiotic <mark class="hl">restored hepatic IRS2/PI3K/AKT and IGF1–Cyclin D1/PGC-1α signaling</mark>.</p>
-      </div>
-      <figure>
-        <svg viewBox="0 0 420 210" role="img" aria-label="Schematic: an intervention acts on the liver and restores insulin signaling">
-          <rect class="box" x="14" y="76" width="104" height="58" rx="8"/>
-          <text x="66" y="101" text-anchor="middle">Kakadu plum</text><text x="66" y="118" text-anchor="middle">extract / GV1</text>
-          <rect class="box2" x="160" y="76" width="104" height="58" rx="8"/>
-          <text x="212" y="101" text-anchor="middle">Fatty or diabetic</text><text x="212" y="118" text-anchor="middle">liver</text>
-          <path class="arrow" d="M118 105 H154" marker-end="url(#ah)"/>
-          <rect class="box2" x="296" y="18" width="120" height="44" rx="8"/><text x="356" y="44" text-anchor="middle">IRS2 → PI3K → AKT</text>
-          <rect class="box2" x="296" y="146" width="120" height="48" rx="8"/><text x="356" y="166" text-anchor="middle">IGF1 → Cyclin D1</text><text x="356" y="183" text-anchor="middle">and PGC-1α</text>
-          <path class="arrow" d="M264 92 L292 55" marker-end="url(#ah)"/><path class="arrow" d="M264 118 L292 160" marker-end="url(#ah)"/>
-          <text class="t-m" x="14" y="30">Diet-induced obesity, HFD/STZ diabetes</text>
-        </svg>
-        <figcaption>Schematic of the dissertation question.</figcaption>
-      </figure>
-    </article>
+    <p class="lede">My research asks how obesity, diabetes and androgen-driven disease remodel the liver and the prostate at cell-type resolution, and how plant-derived extracts and heat-inactivated bacterial preparations reverse that remodeling. Animal and cell models are combined with <mark class="hl">single-cell transcriptomics</mark> and <mark class="hl">computational pharmacology</mark>, so that every mechanism inferred from the data is tested experimentally.</p>
 
     <article class="topic">
       <div class="text">
@@ -263,41 +246,44 @@ svg .edge{stroke:var(--line);stroke-width:1.5}
 
 
 <style>
-.parts{display:grid;gap:16px;margin:0 0 10px}
-.parts article{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:8px;padding:16px 20px}
-.parts .pt{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
-.parts h3{font-size:1.2rem;margin:2px 0 6px}
-.parts p{margin:0;max-width:92ch}
-</style>
-<section class="block" id="doctoral" aria-labelledby="h-doc">
-  <div class="wrap">
-    <h2 id="h-doc">Doctoral Research</h2>
-    <p class="lede" style="margin-bottom:16px">Dissertation: <em>Terminalia ferdinandiana</em> and <em>Bacillus velezensis</em> GV1-paraprobiotics ameliorate obesity-induced hepatic metabolic dysfunction (Kyung Hee University, February 2027). The work follows the obesity–NAFLD–type 2 diabetes continuum through three connected studies.</p>
-    <div class="parts">
-      <article><div class="pt">Part I</div><h3><em>Terminalia ferdinandiana</em> (Kakadu plum) attenuates lipid accumulation in vitro and in NAFLD mice</h3><p>UHPLC-HRMS characterized the extract as rich in <mark class="hl">ellagic acid derivatives, galloyl phenolics, C-glycosylflavones and triterpenoid acids</mark>. In 3T3-L1 adipocytes and HepG2 hepatocytes it dose-dependently suppressed lipid accumulation, ROS and nitric oxide, lowered PPARγ, C/EBPα, SREBP-1c and FAS, and raised GLUT4, adiponectin and β-catenin. Single-cell RNA-seq of diet-induced NAFLD (GSE182365) defined <mark class="hl">four pathological axes: CYP2E1-mediated oxidative stress, FASN/SREBP-1c-driven lipogenesis, NEAT1-amplified sterile inflammation and SPARC-dependent extracellular-matrix remodeling</mark>. In high-fat-diet mice the extract attenuated all four axes through the <mark class="hl">PPARα/PPARγ axis and the AMPKα–adiponectin–GLUT2 network</mark>, and the high dose exceeded resveratrol on several endpoints. Ellagic acid was the most active single constituent, although the whole extract was more effective.</p></article>
-      <article><div class="pt">Part II</div><h3><em>Bacillus velezensis</em> GV1 modulates hepatic transcriptomic alterations in obesity-associated type 2 diabetes</h3><p>Differential expression analysis of two human liver microarray datasets (GSE15653 and GSE64998) combined with WGCNA identified <mark class="hl">56 genes associated with obesity-associated type 2 diabetes</mark>. Single-cell RNA-seq of the mouse liver (GSE244475) showed that coordinated dysregulation of <em>Ccnd1</em>, <em>Irs2</em>, <em>Igf1</em> and <em>Ppargc1a</em> within the AMPK signaling network is <mark class="hl">concentrated in hepatic cholangiocytes</mark>. The heat-inactivated GV1 paraprobiotic improved glucose uptake, glycogen accumulation and insulin resistance in HepG2 cells and in HFD/STZ-induced diabetic mice, <mark class="hl">restoring IRS2/PI3K/AKT/GSK-3β signaling and suppressing the gluconeogenic enzymes PEPCK and G6Pase</mark>. GV1 reduced hepatic Cyclin D1, raised PGC-1α, restored APOA1 and suppressed C1QA and CYP2E1 at transcript and protein levels, which links the intervention to the target-discovery findings.</p></article>
-      <article><div class="pt">Part III</div><h3>Combined effects of heat-killed <em>Bacillus velezensis</em> GV1 and Kakadu plum on hepatic insulin resistance in HepG2 cells</h3><p>In <mark class="hl">high-glucose, high-insulin (HGHI)-induced insulin-resistant HepG2 cells</mark>, the 1:1 combination of Kakadu plum extract and GV1 <mark class="hl">reduced lipid accumulation and improved glucose uptake more than either agent alone</mark>, with a reduction in oxidative stress comparable to that of the single extracts. The combination restored the IRS2–PI3K–AKT–AMPK cascade and normalized the gluconeogenic (PEPCK, G6Pase) and metabolic (GLUT2, GSK-3β) genes disturbed by HGHI.</p></article>
-    </div>
-  </div>
-</section>
-
-<style>
-.ongoing{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px;margin:0 0 10px}
+.ongoing{display:grid;grid-template-columns:repeat(auto-fit,minmax(440px,1fr));gap:16px;margin:0 0 10px}
+.ongoing .wide{grid-column:1/-1}
 .ongoing article{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
 .ongoing h3{font-size:1.15rem;margin-bottom:6px}
 .ongoing p{margin:8px 0 0;font-size:1rem}
 </style>
 <section class="block" id="ongoing" aria-labelledby="h-ong">
   <div class="wrap">
-    <h2 id="h-ong">Ongoing Work</h2>
+    <h2 id="h-ong">Ongoing Research Projects</h2>
+    <p class="lede" style="margin-bottom:16px">My current work applies single-cell transcriptomics to the diabetic liver and the human prostate, and tests each mechanism that emerges in cell models treated with plant-derived and microbiome-based preparations.</p>
     <div class="ongoing">
-      <article><h3>Single-cell atlas of the human prostate</h3><span class="pill">In progress</span><p>Six human prostate samples were integrated in R with Seurat after doublet removal (<mark class="hl">scDblFinder</mark>) and <mark class="hl">Harmony</mark> batch correction. The 55,168 high-quality cells resolve into <mark class="hl">15 cell types</mark>, including 8 epithelial, 7 stromal and 10 myeloid states. Ligand–receptor analysis points to <mark class="hl">monocyte- and macrophage-derived IL1B–IL1R1, TNF–TNFRSF1A and EREG–EGFR signaling</mark> toward the epithelium. The analysis is being combined with the GMAS 01 experiments in BPH-1 cells.</p></article>
-      <article><h3>Cholangiocyte chaperone deficit in the diabetic liver</h3><span class="pill">In progress</span><p>Re-analysis of GSE244475 with a defined cell-selection rule (<mark class="hl">16,861 liver cells, 13 cell types</mark>) points to <mark class="hl">a deficit of HSF1-dependent chaperones against a p53, Cyclin D1 and Lcn2 response in cholangiocytes</mark>. Seven genes carry this signal: <em>Hspa1b</em>, <em>Dnajb1</em>, <em>Hsph1</em>, <em>Cdkn1a</em>, <em>Phlda3</em>, <em>Ccnd1</em> and <em>Lcn2</em>. They are being confirmed by Western blot and qPCR in <mark class="hl">HGHI-induced insulin-resistant HepG2 cells</mark> treated with the Kakadu plum extract and GV1 combination.</p>
-      </article>
-            <article><h3>Skin protection against collagen degradation</h3><span class="pill">Wet-lab work completed</span><p>Extracts of <em>Lagerstroemia indica</em> and <em>Sorbus commixta</em> were compared for protection of human skin cells against collagen degradation, and <mark class="hl"><em>L. indica</em> was selected for in-depth study</mark>, including Western blot analysis.</p></article>
-          </div>
+      <article class="wide"><h3>GMAS 01 and a single-cell atlas of benign prostatic hyperplasia</h3><span class="pill">Manuscript submitted</span><p>In testosterone-stimulated BPH-1 prostate epithelial cells, the polyherbal extract GMAS 01 <mark class="hl">suppresses the androgen receptor–5α-reductase axis</mark>. The study combines these cell experiments with molecular docking and a single-cell atlas of the human prostate, and has been submitted to the <em>International Journal of Molecular Sciences</em>. For the atlas, six human prostate samples were integrated in R with Seurat after doublet removal (<mark class="hl">scDblFinder</mark>) and <mark class="hl">Harmony</mark> batch correction. The 55,168 high-quality cells resolve into <mark class="hl">15 cell types</mark>, including 8 epithelial, 7 stromal and 10 myeloid states. Ligand–receptor analysis points to <mark class="hl">monocyte- and macrophage-derived IL1B–IL1R1, TNF–TNFRSF1A and EREG–EGFR signaling</mark> toward the epithelium, and the genes studied in the wet-lab work are traced across these cell states.</p></article>
+      <article><h3>Cholangiocyte chaperone deficit in the diabetic liver</h3><span class="pill">In progress</span><p>Re-analysis of GSE244475 (16,861 liver cells, 13 cell types) shows <mark class="hl">loss of HSF1-dependent heat-shock chaperones</mark> (<em>Hspa1b</em>, <em>Dnajb1</em>, <em>Hsph1</em>) together with a <mark class="hl">p53-linked apoptotic stress response</mark> (<em>Cdkn1a</em>, <em>Phlda3</em>, <em>Ccnd1</em>, <em>Lcn2</em>) in cholangiocytes. The seven genes are being confirmed by Western blot and qPCR in insulin-resistant HepG2 cells.</p></article>
+      <article><h3>Skin protection against collagen degradation</h3><span class="pill">Wet-lab work completed</span><p>Extracts of <em>Lagerstroemia indica</em> and <em>Sorbus commixta</em> were compared for protection of human skin cells against collagen degradation, and <mark class="hl"><em>L. indica</em> was selected for in-depth study</mark>, including Western blot analysis. The data are being prepared for publication.</p></article>
+    </div>
   </div>
 </section>
+
+<style>
+.parts{display:grid;gap:16px;margin:0 0 10px}
+.parts article{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:8px;padding:16px 20px}
+.parts .pt{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.parts h3{font-size:1.2rem;margin:2px 0 6px}
+.parts p{margin:0}
+.parts figcaption{font-size:.9rem;color:var(--muted);margin-top:6px}
+</style>
+<section class="block" id="doctoral" aria-labelledby="h-doc">
+  <div class="wrap">
+    <h2 id="h-doc">Doctoral Dissertation</h2>
+    <p class="lede" style="margin-bottom:16px"><em>Terminalia ferdinandiana</em> and <em>Bacillus velezensis</em> GV1-paraprobiotics ameliorate obesity-induced hepatic metabolic dysfunction (Kyung Hee University, February 2027). The dissertation follows the obesity–NAFLD–type 2 diabetes continuum through three connected studies.</p>
+    <div class="parts">
+      <article><div class="pt">Part I</div><h3><em>Terminalia ferdinandiana</em> (Kakadu plum) in NAFLD</h3><p>The extract suppressed lipid accumulation in adipocytes, hepatocytes and NAFLD mice. Single-cell RNA-seq defined <mark class="hl">four pathological axes</mark>: CYP2E1-mediated oxidative stress, FASN/SREBP-1c lipogenesis, NEAT1-amplified inflammation and SPARC-dependent matrix remodeling. The extract attenuated all four through <mark class="hl">PPARα/PPARγ and AMPKα–adiponectin–GLUT2</mark> signaling.</p></article>
+      <article><div class="pt">Part II</div><h3><em>Bacillus velezensis</em> GV1 in type 2 diabetes</h3><p>Bulk and single-cell transcriptomics identified <mark class="hl">56 diabetes-associated genes</mark>, with dysregulation of <em>Ccnd1</em>, <em>Irs2</em>, <em>Igf1</em> and <em>Ppargc1a</em> concentrated in cholangiocytes. The GV1 paraprobiotic <mark class="hl">restored IRS2/PI3K/AKT/GSK-3β signaling and suppressed PEPCK and G6Pase</mark> in HepG2 cells and in HFD/STZ diabetic mice.</p></article>
+      <article><div class="pt">Part III</div><h3>Kakadu plum and GV1 combination in insulin-resistant HepG2 cells</h3><p>In HGHI-induced insulin-resistant HepG2 cells, the 1:1 combination <mark class="hl">reduced lipid accumulation and improved glucose uptake more than either agent alone</mark> and restored the IRS2–PI3K–AKT–AMPK cascade.</p></article>
+    </div>
+  </div>
+</section>
+
 
 <style>
 .tl{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:14px}
@@ -305,7 +291,7 @@ svg .edge{stroke:var(--line);stroke-width:1.5}
 .tl .when{color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums}
 .tl h3{font-size:1.05rem;font-family:var(--sans);font-weight:600}
 .tl p{margin:2px 0 0;font-size:.95rem}
-.exp{max-width:78ch;padding-left:20px;margin:0}
+.exp{padding-left:20px;margin:0}
 .exp li{margin-bottom:8px}
 h3.sub{font-size:1.15rem;margin:8px 0 10px}
 @media (max-width:620px){.tl li{grid-template-columns:1fr}}
@@ -336,12 +322,12 @@ h3.sub{font-size:1.15rem;margin:8px 0 10px}
 
 <style>
 .pubs{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:12px}
-.pubs li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 16px;max-width:88ch}
+.pubs li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 16px;}
 .pubs .ti{font-weight:500}
 .pubs .meta{color:var(--muted);font-size:.92rem}
 .pubs .meta b{color:var(--ink);font-weight:600}
 .pill{display:inline-block;font-size:.8rem;font-weight:600;letter-spacing:.03em;padding:1px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent);margin-right:6px;vertical-align:1px}
-.note{font-size:.88rem;color:var(--muted);max-width:88ch}
+.note{font-size:.88rem;color:var(--muted);}
 </style>
 <section class="block" id="publications" aria-labelledby="h-pub">
   <div class="wrap">
@@ -402,7 +388,7 @@ h3.sub{font-size:1.15rem;margin:8px 0 10px}
       <li><div class="ti">Phytochemical and pharmacological evaluation: anthelmintic, cytotoxic and anti-inflammatory activity of leaves of <em>Polygonum persicaria</em></div><div class="meta">Morshed MN, … Mahmud I. PSE-NPS 2020. <span class="pill">Poster</span></div></li>
     </ol>
     <h3 class="sub" style="margin-top:22px">Peer review</h3>
-    <p style="max-width:78ch;margin:0">Reviewer for <em>Biochemical and Biophysical Research Communications</em>, <em>European Journal of Medicinal Chemistry Reports</em>, <em>Journal of Dermatologic Science and Cosmetic Technology</em>, <em>Scientific Reports</em> and <em>Naunyn-Schmiedeberg’s Archives of Pharmacology</em>.</p>
+    <p style="margin:0">Reviewer for <em>Biochemical and Biophysical Research Communications</em>, <em>European Journal of Medicinal Chemistry Reports</em>, <em>Journal of Dermatologic Science and Cosmetic Technology</em>, <em>Scientific Reports</em> and <em>Naunyn-Schmiedeberg’s Archives of Pharmacology</em>.</p>
     <h3 class="sub" style="margin-top:22px">Languages</h3>
     <p style="margin:0">English (IELTS 6.5, 2021); basic Korean.</p>
   </div>
